@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Veterinarians | VetCare{% endblock %}{% block heading %}Veterinarians{% endblock %}
+{% block content %}
+<div class="section-head"><div><h2>Veterinary team</h2><p>Maintain veterinarian details and specializations.</p></div></div>
+<div class="panel form-panel"><h3>Add veterinarian</h3><form method="post" class="form-grid"><label>Full name *<input name="name" required maxlength="50" placeholder="e.g. Dr. Meera Singh"></label><label>Specialization *<input name="specialization" required maxlength="50" placeholder="e.g. General Veterinary"></label><label>Phone<input name="phone" maxlength="15" placeholder="Contact number"></label><div class="form-actions"><button class="button" type="submit">+ Save veterinarian</button></div></form></div>
+<div class="panel table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Phone</th><th>Action</th></tr></thead><tbody>{% for v in vets %}<tr><td>#{{ v.Vet_id }}</td><td><strong>{{ v.Name }}</strong></td><td>{{ v.Specialization }}</td><td>{{ v.Phone or '—' }}</td><td><form method="post" action="{{ url_for('delete_vet', vet_id=v.Vet_id) }}" onsubmit="return confirm('Delete this veterinarian?');"><button class="button danger small" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="5" class="empty">No veterinarians found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

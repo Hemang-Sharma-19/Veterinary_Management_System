@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VetCare | Veterinary Management{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✚</span><div><strong>VetCare</strong><small>Clinic management</small></div></div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">▦ Dashboard</a>
+      <a href="{{ url_for('owners') }}" class="{{ 'active' if request.endpoint == 'owners' else '' }}">♙ Owners</a>
+      <a href="{{ url_for('pets') }}" class="{{ 'active' if request.endpoint == 'pets' else '' }}">♡ Pets</a>
+      <a href="{{ url_for('veterinarians') }}" class="{{ 'active' if request.endpoint == 'veterinarians' else '' }}">⚕ Veterinarians</a>
+      <a href="{{ url_for('appointments') }}" class="{{ 'active' if request.endpoint in ['appointments','update_appointment_status','delete_appointment'] else '' }}">▣ Appointments</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span> Local database connected<br><small>RDBMS Lab Project</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">VETERINARY MANAGEMENT SYSTEM</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="avatar">VC</div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer>VetCare · RDBMS Lab Demo · MySQL + Flask</footer>
+  </main>
+</body>
+</html>

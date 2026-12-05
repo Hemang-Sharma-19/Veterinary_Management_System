@@ -1,0 +1,18 @@
+# Environment
+.env
+
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE settings
+.vscode/
+.idea/
+
+# Exclude personal documents
+Project_Report.docx
+Viva_Questions.md

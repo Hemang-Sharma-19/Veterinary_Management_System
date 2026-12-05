@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | VetCare{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome"><div><span class="pill">CLINIC OVERVIEW</span><h2>Good day, clinic team 👋</h2><p>Manage pet owners, patient records and appointments in one place.</p></div><div class="welcome-mark">✚</div></div>
+<div class="stats">
+  <div class="stat-card"><div class="stat-icon mint">♙</div><span>Total owners</span><strong>{{ counts.owners }}</strong><small>Registered clients</small></div>
+  <div class="stat-card"><div class="stat-icon peach">♡</div><span>Total pets</span><strong>{{ counts.pets }}</strong><small>Patient records</small></div>
+  <div class="stat-card"><div class="stat-icon blue">⚕</div><span>Veterinarians</span><strong>{{ counts.vets }}</strong><small>Care providers</small></div>
+  <div class="stat-card"><div class="stat-icon lilac">▣</div><span>Appointments</span><strong>{{ counts.appointments }}</strong><small>Bookings recorded</small></div>
+</div>
+<div class="section-head"><div><h2>Recent appointments</h2><p>Latest appointments recorded in MySQL</p></div><a class="button" href="{{ url_for('appointments') }}">+ Book appointment</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>Pet</th><th>Owner</th><th>Veterinarian</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td><strong>{{ a.Pet_name }}</strong></td><td>{{ a.Owner_name }}</td><td>{{ a.Vet_name }}</td><td>{{ a.Appointment_date }}</td><td>{{ a.Reason }}</td><td><span class="status {{ a.Status|lower }}">{{ a.Status }}</span></td></tr>{% else %}<tr><td colspan="6" class="empty">No appointments yet. Add records to get started.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="quick-grid"><a class="quick-link" href="{{ url_for('owners') }}"><span>♙</span><div><strong>Register an owner</strong><small>Store contact details</small></div><b>→</b></a><a class="quick-link" href="{{ url_for('pets') }}"><span>♡</span><div><strong>Add a pet</strong><small>Link pet to its owner</small></div><b>→</b></a><a class="quick-link" href="{{ url_for('veterinarians') }}"><span>⚕</span><div><strong>Manage veterinarians</strong><small>Maintain clinic staff</small></div><b>→</b></a></div>
+{% endblock %}

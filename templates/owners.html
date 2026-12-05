@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Owners | VetCare{% endblock %}{% block heading %}Pet Owners{% endblock %}
+{% block content %}
+<div class="section-head"><div><h2>Owner directory</h2><p>Register and maintain pet owner details.</p></div></div>
+<div class="panel form-panel"><h3>Add owner</h3><form method="post" class="form-grid"><label>Full name *<input name="name" required maxlength="50" placeholder="e.g. Aarav Sharma"></label><label>Phone *<input name="phone" required maxlength="15" placeholder="e.g. 9876543210"></label><label>Email<input type="email" name="email" maxlength="100" placeholder="owner@example.com"></label><label>Address<input name="address" maxlength="150" placeholder="City / area"></label><div class="form-actions"><button class="button" type="submit">+ Save owner</button></div></form></div>
+<div class="panel table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Action</th></tr></thead><tbody>{% for o in owners %}<tr><td>#{{ o.Owner_id }}</td><td><strong>{{ o.Name }}</strong></td><td>{{ o.Phone }}</td><td>{{ o.Email or '—' }}</td><td>{{ o.Address or '—' }}</td><td><form method="post" action="{{ url_for('delete_owner', owner_id=o.Owner_id) }}" onsubmit="return confirm('Delete this owner?');"><button class="button danger small" type="submit">Delete</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No owners found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
